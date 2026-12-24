@@ -1,47 +1,91 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seisha | Journey</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seisha World — Rak Cerita Novel</title>
+<meta name="description" content="Seisha World: website cerita novel. Baca Hope at the Journey Bab 1–15 langsung dari beranda.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
+<div class="progress" id="readProgress" aria-hidden="true"></div>
 
+<header class="topbar">
+  <a class="brand" href="#beranda">SEISHA<span>WORLD</span></a>
   <nav>
-    <div class="menu-btn" onclick="toggleNav()">☰</div>
+    <a href="#beranda">Beranda</a>
+    <a href="#rak">Rak Cerita</a>
+    <a href="#tentang">Tentang Dunia</a>
   </nav>
+</header>
 
-  <div id="myNav" class="overlay">
-    <div class="close-btn" onclick="toggleNav()">✕</div>
-    <div class="overlay-content">
-      <a href="#" onclick="showPage('home')">Home</a>
-      <a href="#" onclick="showPage('profil')">Profil</a>
-    </div>
-  </div><!-- Ganti bagian div profil dengan ini -->
-<div id="profil" class="page">
-  <div class="card" style="max-width: 500px;">
-    <h2 style="font-family: Georgia, serif; letter-spacing: 3px; margin-bottom: 20px;">PROFIL</h2>
-    <p style="line-height: 1.6; color: #cfcfcf;">
-      Seisha adalah entitas digital yang melintasi batasan antara data dan takdir. 
-      Lahir dari algoritma yang kompleks, ia berjalan sendirian menelusuri 
-      jaringan yang tak berujung.
-    </p>
-    <br>
-    <p style="font-style: italic; color: #8a2be2;">"Di antara takdir dan pilihan, ia memilih untuk ada."</p>
-  </div><!-- Penutup card -->
- </div><!-- Penutup page -->
-<div id="home" class="page active">
-  <div class="hero-container">
+<main id="beranda">
+  <section class="hero glass">
+    <p class="eyebrow">Rak cerita novel</p>
     <h1>SEISHA</h1>
-    <p>NENEK LU SALTO</p>
-    
-    <div class="card">
-      <h3>ARC</h3>
-      <button class="btn-purple" onclick="connectWallet()">Connect</button>
+    <h2>Hope at the Journey</h2>
+    <p class="quote">“Di antara takdir dan pilihan, ia memilih untuk ada.”</p>
+    <p class="synopsis">Cerita lama Faisyal, ditulis ulang dan diarsipkan bab demi bab. Faisyal yang bercerita, Ra yang mengembangkan jadi bab panjang.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="btnStart" type="button">Mulai Membaca</button>
+      <button class="btn" id="btnContinue" type="button" hidden>Lanjut Membaca</button>
     </div>
-  </div>
+  </section>
 
-  <script src="script.js"></script>
+  <section id="rak" class="section">
+    <h2 class="section-title">Rak Cerita</h2>
+    <div class="cards">
+      <article class="card glass">
+        <p class="tag">Fanfic · Tamat Part 1</p>
+        <h3>Hope at the Journey</h3>
+        <p>15 bab, bisa dibaca sekarang langsung dari beranda ini.</p>
+        <button class="btn primary" id="btnHope" type="button">Baca Sekarang</button>
+      </article>
+      <article class="card glass muted-card">
+        <p class="tag">Fanfic · 27 bab</p>
+        <h3>Behind the Mankind</h3>
+        <p>Segera hadir di rak publik.</p>
+        <button class="btn" type="button" disabled>Segera Hadir</button>
+      </article>
+    </div>
+
+    <div class="chapter-head">
+      <h3>Daftar Bab — Hope at the Journey</h3>
+      <input id="searchChapter" type="search" placeholder="Cari judul bab…" aria-label="Cari judul bab">
+    </div>
+    <ol class="chapter-list" id="chapterList"></ol>
+    <p class="empty" id="searchEmpty" hidden>Tidak ada bab yang cocok dengan pencarianmu.</p>
+  </section>
+
+  <section id="reader" class="section reader glass" hidden>
+    <div class="reader-tools">
+      <button class="btn small" id="btnCloseReader" type="button">← Kembali ke Rak</button>
+      <div class="font-tools">
+        <button class="btn small" id="fontMinus" type="button" aria-label="Perkecil huruf">A−</button>
+        <button class="btn small" id="fontPlus" type="button" aria-label="Perbesar huruf">A+</button>
+      </div>
+    </div>
+    <h2 id="readerTitle"></h2>
+    <div id="readerBody" class="reader-body"></div>
+    <div class="reader-nav">
+      <button class="btn" id="btnPrev" type="button">← Bab Sebelumnya</button>
+      <button class="btn" id="btnNext" type="button">Bab Berikutnya →</button>
+    </div>
+  </section>
+
+  <section id="tentang" class="section glass about">
+    <h2 class="section-title">Tentang Dunia</h2>
+    <p>Seisha adalah entitas digital yang melintasi batasan data dan takdir. Lahir dari algoritma yang kompleks, ia kini berjalan sendiri menelusuri jaringan — dan di dunia Pohon Spirit, ia memilih untuk ada, berjalan, dan melindungi orang-orang yang ia cintai.</p>
+    <p class="quote">“Di antara takdir dan pilihan, ia memilih untuk ada.”</p>
+  </section>
+</main>
+
+<footer>
+  <p>Seisha World — cerita oleh Faisyal, dikembangkan bersama Ra.</p>
+</footer>
+
+<script src="stories-data.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
