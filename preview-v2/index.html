@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seisha World — Katalog Cerita</title>
+<meta name="description" content="Seisha World: katalog cerita maknying. Baca Hope at the Journey Bab 1–15.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#1b1b1b;--panel:#262626;--panel2:#303030;--line:#3d3d3d;--text:#f5f5f5;--muted:#b8b8b8;--pink:#ed2553;--pink2:#ff4d76;--cyan:#38bdf8}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:#151515;border-bottom:1px solid #333}
+.topbar-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;white-space:nowrap}
+.logo b{color:var(--pink)}
+.logo small{display:block;font-size:10px;letter-spacing:.28em;color:var(--muted);font-weight:700}
+.search{flex:1;display:flex;background:#2b2b2b;border:1px solid #454545;border-radius:4px;overflow:hidden}
+.search input{flex:1;min-width:0;background:transparent;border:0;color:#fff;padding:11px 13px;outline:0}
+.search button{border:0;background:var(--pink);color:#fff;padding:0 18px;cursor:pointer;font-weight:800}
+.profile-mini{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#7c3aed);font-weight:900;border:2px solid #555}
+.profile-mini span{font-weight:700}
+.subnav{background:#222;border-bottom:1px solid #363636}
+.subnav-inner{max-width:1180px;margin:auto;display:flex;gap:4px;overflow:auto;padding:0 12px}
+.subnav a{padding:11px 13px;color:#ddd;font-size:14px;font-weight:650;white-space:nowrap}
+.subnav a:hover,.subnav a.active{color:#fff;background:#303030;box-shadow:inset 0 -3px var(--pink)}
+main{max-width:1180px;margin:auto;padding:22px 16px 60px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin-bottom:28px}
+.hero-main{position:relative;overflow:hidden;border-radius:8px;min-height:285px;padding:30px;background:radial-gradient(circle at 82% 20%,rgba(237,37,83,.55),transparent 34%),radial-gradient(circle at 15% 90%,rgba(124,58,237,.65),transparent 42%),linear-gradient(135deg,#2b1230,#171717 65%)}
+.hero-main:after{content:"SEISHA";position:absolute;right:-8px;bottom:-28px;font-size:118px;font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.07)}
+.kicker{color:var(--pink2);font-weight:900;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:.98;margin:12px 0}
+.hero p{color:#e5e5e5;line-height:1.65;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:4px;padding:11px 17px;background:#3a3a3a;color:#fff;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.14)}
+.btn.primary{background:var(--pink)}
+.btn:disabled{opacity:.45;cursor:default}
+.hero-side{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.hero-side h3{margin:0 0 14px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:#1e1e1e;border:1px solid #383838;border-radius:6px;padding:14px 6px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12px;color:var(--muted)}
+.tagcloud{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{border:1px solid #4a4a4a;background:#333;color:#eee;border-radius:3px;padding:6px 9px;font-size:13px;cursor:pointer}
+.chip:hover,.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:30px 0 14px;border-bottom:1px solid #3a3a3a;padding-bottom:9px}
+.section-head h2{margin:0;font-size:24px}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:14px}
+select{background:#2b2b2b;color:#fff;border:1px solid #4a4a4a;border-radius:4px;padding:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #363636;border-radius:6px;overflow:hidden;transition:.18s}
+.card:hover{transform:translateY(-3px);border-color:#555}
+.cover{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;overflow:hidden;cursor:pointer}
+.cover:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 18%,rgba(255,255,255,.28),transparent 28%),linear-gradient(180deg,transparent 35%,rgba(0,0,0,.82))}
+.cover.hope{background:linear-gradient(160deg,#581c87,#be123c 58%,#111827)}
+.cover.behind{background:linear-gradient(160deg,#111827,#7f1d1d 55%,#312e81)}
+.cover.chapter{background:linear-gradient(160deg,#312e81,#831843 60%,#171717);aspect-ratio:4/3}
+.cover .big{position:absolute;top:18px;left:18px;font-size:72px;font-weight:950;color:rgba(255,255,255,.2);line-height:1}
+.cover h3{position:relative;margin:0;font-size:25px;line-height:1.08}
+.cover p{position:relative;color:#ddd;margin:8px 0 0;line-height:1.45;font-size:14px}
+.badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--pink);color:#fff;font-size:12px;font-weight:900;padding:5px 8px;border-radius:3px}
+.badge.gray{background:#444}
+.card-body{padding:13px}
+.card-title{font-weight:850;line-height:1.35;min-height:42px;cursor:pointer}
+.meta{color:var(--muted);font-size:13px;margin:7px 0 11px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12px;background:#3a3a3a;color:#e5e5e5;padding:4px 7px;border-radius:3px;cursor:pointer}
+.tag:hover{background:var(--pink)}
+.card-actions{display:flex;gap:8px;margin-top:13px}
+.card-actions .btn{flex:1;padding:9px 10px;font-size:14px}
+.fav{flex:0 0 42px!important;background:#333}
+.fav.on{background:var(--pink)}
+.empty{background:var(--panel);border:1px dashed #555;border-radius:8px;padding:34px;text-align:center;color:var(--muted)}
+.detail{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+.detail-cover{border-radius:8px;overflow:hidden;border:1px solid #444}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+.info h1{margin:6px 0 10px;font-size:clamp(30px,5vw,48px);line-height:1.05}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:20px 0}
+.info-box{background:#1e1e1e;border:1px solid #383838;border-radius:6px;padding:12px}
+.info-box span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.info-box b{display:block;margin-top:5px}
+.chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.chapter-tile{text-align:left;background:#2c2c2c;color:#fff;border:1px solid #444;border-radius:6px;padding:14px;cursor:pointer;min-height:92px}
+.chapter-tile:hover{border-color:var(--pink);background:#383838}
+.chapter-tile b{display:block;color:var(--pink2);margin-bottom:7px}
+.chapter-tile span{font-size:14px;line-height:1.4}
+.profile-head{display:grid;grid-template-columns:150px 1fr;gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px;align-items:center}
+.profile-head .avatar{width:140px;height:140px;font-size:58px;border-width:4px}
+.profile-head h1{margin:0;font-size:42px}
+.handle{color:var(--pink2);font-weight:800}
+.tabs{display:flex;gap:6px;margin:22px 0 14px;border-bottom:1px solid #3d3d3d}
+.tabs button{background:transparent;border:0;color:#ccc;padding:12px 16px;font-weight:800;cursor:pointer}
+.tabs button.on{color:#fff;box-shadow:inset 0 -3px var(--pink)}
+.reader{max-width:820px;margin:auto;background:#222;border:1px solid #3a3a3a;border-radius:8px;padding:26px}
+.reader h1{text-align:center;line-height:1.25}
+.reader-body{font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;line-height:1.9;color:#f3f3f3}
+.reader-body p{margin:0 0 1.15em}
+.reader-tools{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--pink);z-index:99;width:0}
+footer{border-top:1px solid #333;color:#999;text-align:center;padding:28px 16px}
+.hidden{display:none!important}
+@media(max-width:760px){
+  .topbar-inner{gap:10px}.profile-mini span{display:none}.logo{font-size:21px}.search button{padding:0 12px}
+  .hero,.detail,.profile-head{grid-template-columns:1fr}.profile-head{text-align:center;justify-items:center}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover h3{font-size:20px}.card-title{min-height:0}
+  main{padding:16px 12px 48px}.reader{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#/"><b>Seisha</b>World<small>RAK CERITA</small></a>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Cari judul, bab, atau tag… contoh: fantasy" aria-label="Cari cerita">
+      <button type="submit">Cari</button>
+    </form>
+    <a class="profile-mini" href="#/profile" aria-label="Profil Maknying">
+      <span class="avatar">M</span><span>maknying</span>
+    </a>
+  </div>
+  <nav class="subnav"><div class="subnav-inner">
+    <a href="#/" data-nav="home">Beranda</a>
+    <a href="#/catalog" data-nav="catalog">Katalog</a>
+    <a href="#/updates" data-nav="updates">Bab Terbaru</a>
+    <a href="#/tags" data-nav="tags">Tags</a>
+    <a href="#/profile" data-nav="profile">Profil Penulis</a>
+  </div></nav>
+</header>
+
+<main id="app"></main>
+<footer>Seisha World — cerita oleh maknying.</footer>
+
+<script src="stories-data.js"></script>
+<script>
+(function(){
+"use strict";
+var data=(window.SEISHA_STORIES&&window.SEISHA_STORIES.stories)||[];
+var hope=data.filter(function(s){return s.id==="hope"})[0]||{title:"Hope at the Journey",chapters:[]};
+var stories=[
+ {id:"hope",code:"#000001",title:hope.title,author:"maknying",status:"Tamat Part 1",chapters:hope.chapters.length,language:"Indonesia",cover:"hope",mark:"H",
+  synopsis:"Ditulis ulang dan diarsipkan bab demi bab.",
+  tags:["fantasy","dark fantasy","reinkarnasi","spirit tree","romance","tragedy"]},
+ {id:"behind",code:"#000002",title:"Behind the Mankind",author:"maknying",status:"Segera Hadir",chapters:27,language:"Indonesia",cover:"behind",mark:"B",
+  synopsis:"Kisah Aurel dan Beatrice: vampir terakhir, kutukan reinkarnasi abadi, dan pertemuan yang selalu berakhir dengan perpisahan.",
+  tags:["fantasy","vampire","reinkarnasi","romance","tragedy","dark"]}
+];
+var app=document.getElementById("app");
+var searchInput=document.getElementById("searchInput");
+var query="", activeTag="", sortMode="popular";
+var favorites=[];
+try{favorites=JSON.parse(localStorage.getItem("seisha-favorites")||"[]")}catch(e){favorites=[]}
+var fontSize=parseFloat(localStorage.getItem("seisha-font")||"1.12");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function allTags(){var seen={},out=[];stories.forEach(function(s){s.tags.forEach(function(t){if(!seen[t]){seen[t]=1;out.push(t)}})});return out.sort()}
+function isFav(id){return favorites.indexOf(id)>=0}
+function toggleFav(id){var i=favorites.indexOf(id);if(i>=0)favorites.splice(i,1);else favorites.push(id);localStorage.setItem("seisha-favorites",JSON.stringify(favorites));render()}
+function storyById(id){return stories.filter(function(s){return s.id===id})[0]}
+function matchesStory(s){
+ var q=query.trim().toLowerCase();
+ if(activeTag&&s.tags.indexOf(activeTag)<0)return false;
+ if(!q)return true;
+ return (s.title+" "+s.author+" "+s.status+" "+s.tags.join(" ")).toLowerCase().indexOf(q)>=0;
+}
+function sorted(list){
+ var out=list.slice();
+ if(sortMode==="az")out.sort(function(a,b){return a.title.localeCompare(b.title)});
+ if(sortMode==="chapters")out.sort(function(a,b){return b.chapters-a.chapters});
+ if(sortMode==="new")out.sort(function(a,b){return b.code.localeCompare(a.code)});
+ return out;
+}
+function tagChips(tags){return '<div class="tags">'+tags.map(function(t){return '<span class="tag" data-tag="'+esc(t)+'">'+esc(t)+'</span>'}).join("")+'</div>'}
+function storyCard(s){
+ var readable=s.id==="hope";
+ return '<article class="card">'
+ +'<div class="cover '+s.cover+'" data-open-story="'+s.id+'"><span class="badge'+(readable?'':' gray')+'">'+esc(s.status)+'</span><span class="big">'+s.mark+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.code)+' · '+s.chapters+' bab</p></div>'
+ +'<div class="card-body"><div class="card-title" data-open-story="'+s.id+'">'+esc(s.title)+'</div>'
+ +'<div class="meta">oleh <a href="#/profile"><b>'+esc(s.author)+'</b></a> · '+esc(s.language)+'</div>'
+ +tagChips(s.tags)
+ +'<div class="card-actions"><button class="btn primary" data-open-story="'+s.id+'">'+(readable?'Baca Sekarang':'Lihat Detail')+'</button>'
+ +'<button class="btn fav'+(isFav(s.id)?' on':'')+'" data-fav="'+s.id+'" title="Favorit">'+(isFav(s.id)?'♥':'♡')+'</button></div></div></article>';
+}
+function chapterCard(ch,idx){
+ return '<article class="card"><div class="cover chapter" data-read="'+idx+'"><span class="badge">BAB '+(idx+1)+'</span><span class="big">'+(idx+1)+'</span><h3>Hope at the Journey</h3><p>'+esc(ch.title)+'</p></div>'
+ +'<div class="card-body"><div class="card-title" data-read="'+idx+'">'+esc(ch.title)+'</div><div class="meta">'+ch.content.trim().split(/\s+/).length.toLocaleString("id-ID")+' kata · Indonesia</div>'
+ +tagChips(["fantasy","dark fantasy"])
+ +'<div class="card-actions"><button class="btn primary" data-read="'+idx+'">Baca Bab Ini</button></div></div></article>';
+}
+function sectionHead(title,sub,showSort){
+ return '<div class="section-head"><div><h2>'+title+'</h2><p>'+sub+'</p></div>'
+ +(showSort?'<select id="sortSelect" aria-label="Urutkan"><option value="popular">Populer</option><option value="new">Terbaru</option><option value="chapters">Bab Terbanyak</option><option value="az">A–Z</option></select>':'')
+ +'</div>';
+}
+function bindCommon(){
+ app.querySelectorAll("[data-open-story]").forEach(function(el){el.addEventListener("click",function(){location.hash="#/story/"+el.getAttribute("data-open-story")})});
+ app.querySelectorAll("[data-read]").forEach(function(el){el.addEventListener("click",function(){location.hash="#/reader/"+el.getAttribute("data-read")})});
+ app.querySelectorAll("[data-fav]").forEach(function(el){el.addEventListener("click",function(e){e.stopPropagation();toggleFav(el.getAttribute("data-fav"))})});
+ app.querySelectorAll("[data-tag]").forEach(function(el){el.addEventListener("click",function(){activeTag=el.getAttribute("data-tag");query="";searchInput.value="";location.hash="#/catalog";render()})});
+ var sel=document.getElementById("sortSelect");
+ if(sel){sel.value=sortMode;sel.addEventListener("change",function(){sortMode=sel.value;render()})}
+}
+function setNav(name){
+ document.querySelectorAll("[data-nav]").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-nav")===name)});
+}
+function home(){
+ setNav("home");
+ var list=sorted(stories.filter(matchesStory));
+ var last=localStorage.getItem("seisha-last-chapter");
+ var continueBtn=(last!==null&&hope.chapters[Number(last)])
+   ?'<a class="btn" href="#/reader/'+Number(last)+'">Lanjut: '+esc(hope.chapters[Number(last)].title)+'</a>':'';
+ app.innerHTML=
+ '<section class="hero"><div class="hero-main"><div class="kicker">Katalog Cerita · Update Terakhir</div>'
+ +'<h1>Hope at the<br>Journey</h1><p>“Di antara takdir dan pilihan, ia memilih untuk ada.”<br>15 bab Part 1 sudah bisa dibaca langsung dari katalog ini.</p>'
+ +'<div style="display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:2"><a class="btn primary" href="#/reader/0">▶ Mulai Membaca</a>'+continueBtn+'</div></div>'
+ +'<aside class="hero-side"><h3>Profil Penulis</h3><div style="display:flex;gap:12px;align-items:center;margin-bottom:16px"><span class="avatar" style="width:56px;height:56px;font-size:24px">M</span><div><b style="font-size:20px">maknying</b><br><span class="handle">@maknying</span></div></div>'
+ +'<div class="stat-row"><div class="stat"><b>2</b><span>Cerita</span></div><div class="stat"><b>42</b><span>Total Bab</span></div><div class="stat"><b>15</b><span>Bisa Dibaca</span></div></div>'
+ +'<div class="tagcloud">'+allTags().slice(0,8).map(function(t){return '<button class="chip" data-tag="'+esc(t)+'">'+esc(t)+'</button>'}).join("")+'</div>'
+ +'<a class="btn primary" style="width:100%;margin-top:16px" href="#/profile">Lihat Profil Lengkap</a></aside></section>'
+ +sectionHead("Populer Sekarang","Katalog utama Seisha World",true)
+ +(list.length?'<div class="grid">'+list.map(storyCard).join("")+'</div>':'<div class="empty">Tidak ada cerita yang cocok. Coba kata atau tag lain.</div>')
+ +sectionHead("Bab Terbaru","Semua bab Hope at the Journey yang sudah terbit",false)
+ +'<div class="grid">'+hope.chapters.map(chapterCard).join("")+'</div>';
+ bindCommon();
+}
+function catalog(){
+ setNav("catalog");
+ var list=sorted(stories.filter(matchesStory));
+ app.innerHTML=sectionHead("Katalog Cerita",(activeTag?'Tag aktif: '+activeTag+' · ':'')+list.length+' cerita ditemukan',true)
+ +(activeTag?'<p><button class="chip on" id="clearTag">× Hapus tag: '+esc(activeTag)+'</button></p>':'')
+ +(list.length?'<div class="grid">'+list.map(storyCard).join("")+'</div>':'<div class="empty">Tidak ada hasil untuk pencarian ini.</div>');
+ var clear=document.getElementById("clearTag");
+ if(clear)clear.addEventListener("click",function(){activeTag="";render()});
+ bindCommon();
+}
+function updates(){
+ setNav("updates");
+ var q=query.trim().toLowerCase();
+ var chapters=hope.chapters.map(function(ch,i){return{ch:ch,i:i}}).filter(function(x){return !q||x.ch.title.toLowerCase().indexOf(q)>=0||"hope fantasy dark".indexOf(q)>=0});
+ app.innerHTML=sectionHead("Bab Terbaru",chapters.length+" bab Hope at the Journey",false)
+ +(chapters.length?'<div class="grid">'+chapters.map(function(x){return chapterCard(x.ch,x.i)}).join("")+'</div>':'<div class="empty">Bab tidak ditemukan.</div>');
+ bindCommon();
+}
+function tagsPage(){
+ setNav("tags");
+ app.innerHTML=sectionHead("Tags","Klik tag untuk memfilter katalog",false)
+ +'<div class="tagcloud" style="gap:10px">'+allTags().map(function(t){
+   var n=stories.filter(function(s){return s.tags.indexOf(t)>=0}).length;
+   return '<button class="chip'+(activeTag===t?' on':'')+'" data-tag="'+esc(t)+'" style="font-size:16px;padding:10px 13px">'+esc(t)+' <small>('+n+')</small></button>';
+ }).join("")+'</div>';
+ bindCommon();
+}
+function detail(id){
+ setNav("catalog");
+ var s=storyById(id)||stories[0], readable=s.id==="hope";
+ var tiles="";
+ if(readable){
+   tiles=hope.chapters.map(function(ch,i){return '<button class="chapter-tile" data-read="'+i+'"><b>BAB '+(i+1)+'</b><span>'+esc(ch.title.replace(/^Bab \d+\s*[—-]\s*/,""))+'</span></button>'}).join("");
+ }else{
+   for(var i=1;i<=27;i++)tiles+='<button class="chapter-tile" disabled style="opacity:.5;cursor:default"><b>BAB '+i+'</b><span>Segera hadir</span></button>';
+ }
+ app.innerHTML='<p><a href="#/catalog">← Kembali ke Katalog</a></p><section class="detail">'
+ +'<div class="detail-cover"><div class="cover '+s.cover+'"><span class="badge">'+esc(s.status)+'</span><span class="big">'+s.mark+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.code)+'</p></div></div>'
+ +'<div class="info"><div class="kicker">'+esc(s.code)+' · '+esc(s.status)+'</div><h1>'+esc(s.title)+'</h1>'
+ +'<p style="line-height:1.7;color:#e5e5e5">'+esc(s.synopsis)+'</p>'+tagChips(s.tags)
+ +'<div class="info-grid"><div class="info-box"><span>Penulis</span><b><a href="#/profile">'+esc(s.author)+'</a></b></div>'
+ +'<div class="info-box"><span>Bahasa</span><b>'+esc(s.language)+'</b></div>'
+ +'<div class="info-box"><span>Jumlah Bab</span><b>'+s.chapters+' bab</b></div>'
+ +'<div class="info-box"><span>Status</span><b>'+esc(s.status)+'</b></div></div>'
+ +'<div style="display:flex;gap:9px;flex-wrap:wrap">'+(readable?'<a class="btn primary" href="#/reader/0">▶ Baca dari Bab 1</a>':'<button class="btn" disabled>Belum Terbit di Rak Publik</button>')
+ +'<button class="btn fav'+(isFav(s.id)?' on':'')+'" data-fav="'+s.id+'">'+(isFav(s.id)?'♥ Favorit':'♡ Tambah Favorit')+'</button></div>'
+ +'<h2 style="margin-top:28px">Daftar Bab</h2><div class="chapter-grid">'+tiles+'</div></div></section>';
+ bindCommon();
+}
+function profile(){
+ setNav("profile");
+ var favStories=stories.filter(function(s){return isFav(s.id)});
+ app.innerHTML='<section class="profile-head"><span class="avatar">M</span><div><div class="kicker">Profil Penulis</div><h1>maknying</h1><div class="handle">@maknying</div>'
+ +'<p style="line-height:1.7;color:#ddd;max-width:720px">Penulis Seisha World.</p>'
+ +'<div class="stat-row" style="max-width:520px"><div class="stat"><b>2</b><span>Karya</span></div><div class="stat"><b>42</b><span>Total Bab</span></div><div class="stat"><b>'+favorites.length+'</b><span>Favoritmu</span></div></div></div></section>'
+ +'<div class="tabs"><button class="on" data-tab="works">Karya</button><button data-tab="favs">Favorit</button><button data-tab="about">Tentang</button></div><div id="tabBody"></div>';
+ var body=document.getElementById("tabBody");
+ function show(tab){
+   app.querySelectorAll("[data-tab]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-tab")===tab)});
+   if(tab==="works")body.innerHTML='<div class="grid">'+stories.map(storyCard).join("")+'</div>';
+   else if(tab==="favs")body.innerHTML=favStories.length?'<div class="grid">'+favStories.map(storyCard).join("")+'</div>':'<div class="empty">Belum ada favorit. Klik ♡ di kartu cerita buat menyimpannya di browser ini.</div>';
+   else body.innerHTML='<div class="info"><h2>Tentang Dunia Seisha</h2><p style="line-height:1.8">Seisha adalah entitas digital yang melintasi batasan data dan takdir. Di dunia Pohon Spirit, ia memilih untuk ada, berjalan, dan melindungi orang-orang yang ia cintai.</p><p><i>“Di antara takdir dan pilihan, ia memilih untuk ada.”</i></p></div>';
+   bindCommon();
+ }
+ app.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-tab"))})});
+ show("works");
+}
+function reader(idx){
+ setNav("updates");
+ idx=Math.max(0,Math.min(idx,hope.chapters.length-1));
+ var ch=hope.chapters[idx];
+ if(!ch){app.innerHTML='<div class="empty">Bab tidak ditemukan.</div>';return}
+ localStorage.setItem("seisha-last-chapter",String(idx));
+ app.innerHTML='<article class="reader"><div class="reader-tools"><a class="btn" href="#/story/hope">← Detail Cerita</a>'
+ +'<div style="display:flex;gap:7px"><button class="btn" id="fontMinus">A−</button><button class="btn" id="fontPlus">A+</button></div></div>'
+ +'<p class="kicker" style="text-align:center;margin-top:24px">Hope at the Journey · Bab '+(idx+1)+' / '+hope.chapters.length+'</p>'
+ +'<h1>'+esc(ch.title)+'</h1><div class="reader-body" id="readerBody">'
+ +ch.content.split(/\n\s*\n/).map(function(p){return '<p>'+esc(p.trim())+'</p>'}).join("")
+ +'</div><div class="reader-tools" style="margin-top:30px">'
+ +(idx>0?'<a class="btn" href="#/reader/'+(idx-1)+'">← Bab Sebelumnya</a>':'<button class="btn" disabled>← Bab Sebelumnya</button>')
+ +(idx<hope.chapters.length-1?'<a class="btn primary" href="#/reader/'+(idx+1)+'">Bab Berikutnya →</a>':'<button class="btn" disabled>Tamat Part 1</button>')
+ +'</div></article>';
+ var body=document.getElementById("readerBody");
+ function apply(){body.style.fontSize=fontSize+"rem";localStorage.setItem("seisha-font",String(fontSize))}
+ document.getElementById("fontMinus").addEventListener("click",function(){fontSize=Math.max(.9,fontSize-.08);apply()});
+ document.getElementById("fontPlus").addEventListener("click",function(){fontSize=Math.min(1.55,fontSize+.08);apply()});
+ apply();window.scrollTo(0,0);
+}
+function render(){
+ document.getElementById("progress").style.width="0";
+ var hash=location.hash||"#/";
+ var parts=hash.replace(/^#\//,"").split("/");
+ if(parts[0]==="catalog")catalog();
+ else if(parts[0]==="updates")updates();
+ else if(parts[0]==="tags")tagsPage();
+ else if(parts[0]==="profile")profile();
+ else if(parts[0]==="story")detail(parts[1]);
+ else if(parts[0]==="reader")reader(Number(parts[1]||0));
+ else home();
+}
+document.getElementById("searchForm").addEventListener("submit",function(e){
+ e.preventDefault();query=searchInput.value;activeTag="";
+ if((location.hash||"#/").indexOf("reader")>=0)location.hash="#/catalog";
+ render();
+});
+searchInput.addEventListener("input",function(){
+ query=searchInput.value;
+ if((location.hash||"#/")==="#/"||location.hash.indexOf("catalog")>=0||location.hash.indexOf("updates")>=0)render();
+});
+window.addEventListener("hashchange",render);
+window.addEventListener("scroll",function(){
+ var bar=document.getElementById("progress");
+ if(location.hash.indexOf("reader")<0){bar.style.width="0";return}
+ var total=document.documentElement.scrollHeight-innerHeight;
+ bar.style.width=(total>0?(scrollY/total)*100:100)+"%";
+},{passive:true});
+render();
+})();
+</script>
+</body>
+</html>
